@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11121b"><title>StudioShelf — Share your creativity</title>
+<style>
+:root{--bg:#0d0e16;--panel:#171925;--panel2:#202334;--text:#f5f4fb;--muted:#a6a7bb;--line:#2b2e40;--accent:#ad91ff;--pink:#ff8fbd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#342653 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header,main,footer{max-width:1120px;margin:auto;padding-left:22px;padding-right:22px}header{padding-top:22px;padding-bottom:22px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:21px;font-weight:850;display:flex;gap:10px;align-items:center}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#d3c4ff,#8659ee);display:grid;place-items:center;color:#201637}.status{font-size:12px;color:var(--muted)}
+.hero{padding:36px 0 24px}.eyebrow{color:#c9b8ff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.04;letter-spacing:-2px;margin:10px 0}.hero p{color:var(--muted);max-width:620px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:20px;margin:18px 0}.panel h2{margin:0 0 5px;font-size:19px}.hint{color:var(--muted);font-size:13px;margin:0 0 15px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}input,textarea{width:100%;background:#10121d;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;outline:none}textarea{min-height:95px;resize:vertical}input:focus,textarea:focus{border-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.filebox{border:1px dashed #74639d;background:#211d31;padding:17px;border-radius:13px;text-align:center}.filebox input{border:0;padding:8px;background:transparent}.preview-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.preview-list img{width:68px;height:68px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
+button,.btn{border:0;border-radius:11px;padding:11px 16px;background:var(--accent);color:#1b1530;font-weight:800;cursor:pointer;font:inherit;font-weight:800;display:inline-flex;justify-content:center;align-items:center;gap:7px}button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}button:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.notice{font-size:13px;color:var(--muted);margin-top:10px}.notice.error{color:#ff9eaa}.notice.ok{color:#9fe0bd}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:30px 0 14px}.toolbar h2{margin:0}.search{max-width:250px}.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;min-width:0}.media{height:205px;background:#23263a;display:flex;gap:5px;overflow:auto;scroll-snap-type:x mandatory}.media img{height:100%;min-width:100%;object-fit:cover;scroll-snap-align:start}.pdfcover{min-width:100%;display:grid;place-items:center;color:#d1c4ff;font-size:32px;font-weight:850}
+.body{padding:14px}.title{font-weight:800;font-size:17px;overflow-wrap:anywhere}.desc{color:#c4c4d2;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0}.ext{color:#bba8ff;font-size:12px;overflow-wrap:anywhere}.stats{display:flex;gap:13px;color:var(--muted);font-size:12px;margin:9px 0}.like{background:#39243a;color:#ffb1d1;padding:7px 11px}.stars{display:flex;gap:3px}.star{padding:2px 5px;background:transparent;color:#ffc96b;font-size:21px}.reviewbox{border-top:1px solid var(--line);margin-top:13px;padding-top:12px}.review{font-size:12px;padding:8px 0;border-bottom:1px solid #292c3c}.review strong{color:#d9ccff}.reviewform{display:grid;gap:7px;margin-top:10px}.reviewform textarea{min-height:60px}.reviewform .row{grid-template-columns:1fr auto;align-items:center}.empty{grid-column:1/-1;text-align:center;padding:44px 16px;border:1px solid var(--line);border-radius:17px;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;padding-bottom:30px;color:var(--muted);font-size:12px}
+@media(max-width:800px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){header,main,footer{padding-left:14px;padding-right:14px}.gallery{grid-template-columns:1fr}.media{height:230px}.row{grid-template-columns:1fr}.hero{padding-top:22px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✳</div>StudioShelf</div><div class="status" id="connection">Community design gallery</div></header>
+<main>
+<section class="hero"><div class="eyebrow">Create · Share · Get feedback</div><h1>Your work deserves<br>to be seen.</h1><p>Publish your designs, share a link to your work, and let the community like, review and rate what you create.</p></section>
+<section class="panel">
+<h2>Publish a design</h2><p class="hint">Add 1–15 images, or upload a PDF. You can also add a website link and extra text.</p>
+<form id="publishForm">
+<label for="title">Design title *</label><input id="title" maxlength="90" required placeholder="e.g. My gaming logo concept">
+<label for="description">About your design</label><textarea id="description" maxlength="2000" placeholder="Tell people about your idea, process, or inspiration…"></textarea>
+<label for="files">Images or PDF *</label><div class="filebox"><input id="files" type="file" accept="image/*,application/pdf,.pdf" multiple required><div class="notice" id="fileInfo">Choose 1–15 images, or one PDF (maximum 25 MB per file).</div><div class="preview-list" id="previews"></div></div>
+<div class="row"><div><label for="website">Another website link (optional)</label><input id="website" type="url" placeholder="https://example.com"></div><div><label for="linkText">Link text (optional)</label><input id="linkText" maxlength="80" placeholder="Visit my portfolio"></div></div>
+<div class="actions"><button id="publish" type="submit">Publish design ↗</button></div><div id="publishMessage" class="notice">Public uploads require your own free Supabase project. Follow SETUP.txt in the download to connect it.</div>
+</form></section>
+<div class="toolbar"><h2>Community gallery</h2><input class="search" id="search" placeholder="Search designs…"></div>
+<section class="gallery" id="gallery"><div class="empty">Connect the database to load the public design gallery.</div></section>
+</main>
+<footer>Be respectful when leaving feedback. Do not upload content you do not have permission to share. Public uploads and reviews are visible to everyone.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Add your Supabase Project URL and anon key here after following SETUP.txt */
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
+const client = configured ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+const $=id=>document.getElementById(id);
+let selected=[];
+$('files').addEventListener('change',()=>{
+ selected=[...$('files').files];$('previews').innerHTML='';
+ const valid=selected.length>=1&&selected.length<=15&&selected.every(f=>(f.type.startsWith('image/')||f.type==='application/pdf')&&f.size<=25*1024*1024)&&selected.filter(f=>f.type==='application/pdf').length<=1&&!(selected.some(f=>f.type==='application/pdf')&&selected.length>1);
+ $('fileInfo').textContent=valid?`${selected.length} file(s) selected.`:'Choose 1–15 images OR one PDF. Each file must be 25 MB or smaller.';
+ $('fileInfo').className='notice '+(valid?'ok':'error');
+ selected.filter(f=>f.type.startsWith('image/')).slice(0,15).forEach(f=>{const img=document.createElement('img');img.src=URL.createObjectURL(f);$('previews').append(img);});
+});
+function safeUrl(s){try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
+function msg(t,kind=''){ $('publishMessage').textContent=t;$('publishMessage').className='notice '+kind;}
+async function refresh(){
+ if(!client)return;
+ $('connection').textContent='Connected · public gallery';
+ const {data:posts,error}=await client.from('design_posts').select('*,design_reviews(id,reviewer,comment,rating,created_at)').order('created_at',{ascending:false});
+ if(error){$('gallery').innerHTML='<div class="empty">Could not load gallery. Check the database setup and public policies.</div>';return;}
+ const q=$('search').value.toLowerCase();const list=(posts||[]).filter(p=>(p.title+' '+(p.description||'')).toLowerCase().includes(q));
+ $('gallery').innerHTML='';
+ if(!list.length){$('gallery').innerHTML='<div class="empty">No designs yet. Be the first to publish one!</div>';return;}
+ for(const p of list){
+  const card=document.createElement('article');card.className='card';
+  const media=document.createElement('div');media.className='media';
+  (p.file_urls||[]).forEach(url=>{if(url.toLowerCase().includes('.pdf')){const d=document.createElement('div');d.className='pdfcover';d.textContent='PDF';d.onclick=()=>window.open(url,'_blank','noopener');media.append(d)}else{const im=document.createElement('img');im.src=url;im.loading='lazy';im.alt=p.title;media.append(im)}});
+  const body=document.createElement('div');body.className='body';const title=document.createElement('div');title.className='title';title.textContent=p.title;
+  const desc=document.createElement('div');desc.className='desc';desc.textContent=p.description||'';
+  body.append(title,desc);
+  if(p.website_url){const a=document.createElement('a');a.className='ext';a.href=p.website_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=p.link_text||'Visit website ↗';body.append(a)}
+  const reviews=p.design_reviews||[];const avg=reviews.length?reviews.reduce((s,r)=>s+(r.rating||0),0)/reviews.length:0;
+  const stats=document.createElement('div');stats.className='stats';stats.textContent=`♥ ${p.likes||0} likes  ·  ★ ${avg?avg.toFixed(1):'—'} (${reviews.length} ratings)`;body.append(stats);
+  const like=document.createElement('button');like.className='like';like.textContent='♥ Like';like.onclick=async()=>{const key='liked-'+p.id;if(localStorage.getItem(key)){msg('You have already liked this design on this browser.');return;}const {error}=await client.from('design_posts').update({likes:(p.likes||0)+1}).eq('id',p.id);if(!error){localStorage.setItem(key,'1');refresh()}else msg(error.message,'error')};body.append(like);
+  const rb=document.createElement('div');rb.className='reviewbox';const heading=document.createElement('strong');heading.textContent='Reviews & ratings';rb.append(heading);
+  reviews.slice(0,5).forEach(r=>{const d=document.createElement('div');d.className='review';const s=document.createElement('strong');s.textContent=`${r.reviewer||'Guest'} · ${'★'.repeat(r.rating||0)}`;const t=document.createElement('div');t.textContent=r.comment;d.append(s,t);rb.append(d)});
+  const form=document.createElement('form');form.className='reviewform';form.innerHTML='<input name="reviewer" maxlength="40" placeholder="Your name (optional)"><div class="row"><select name="rating" aria-label="Rating"><option value="5">★★★★★ 5</option><option value="4">★★★★ 4</option><option value="3">★★★ 3</option><option value="2">★★ 2</option><option value="1">★ 1</option></select><button type="submit">Send review</button></div><textarea name="comment" maxlength="600" required placeholder="Write a helpful review…"></textarea>';
+  form.onsubmit=async e=>{e.preventDefault();const fd=new FormData(form);const {error}=await client.from('design_reviews').insert({post_id:p.id,reviewer:fd.get('reviewer')||'Guest',rating:Number(fd.get('rating')),comment:fd.get('comment')});if(error)msg(error.message,'error');else refresh()};
+  rb.append(form);body.append(rb);card.append(media,body);$('gallery').append(card);
+ }
+}
+$('search').addEventListener('input',refresh);
+$('publishForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!client){msg('Not connected yet. Add your Supabase URL and anon key, then run the SQL in SETUP.txt.','error');return}
+ const title=$('title').value.trim();const files=selected;const valid=files.length>=1&&files.length<=15&&files.every(f=>(f.type.startsWith('image/')||f.type==='application/pdf')&&f.size<=25*1024*1024)&&files.filter(f=>f.type==='application/pdf').length<=1&&!(files.some(f=>f.type==='application/pdf')&&files.length>1);
+ if(!title||!valid){msg('Enter a title and choose 1–15 images OR one PDF (max 25 MB each).','error');return}
+ const website=$('website').value.trim();const safe=safeUrl(website);if(website&&!safe){msg('Please enter a valid http or https website link.','error');return}
+ $('publish').disabled=true;msg('Uploading your design…');
+ try{
+  const urls=[];
+  for(const file of files){const path=`${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;const {error}=await client.storage.from('design-files').upload(path,file,{upsert:false});if(error)throw error;const {data}=client.storage.from('design-files').getPublicUrl(path);urls.push(data.publicUrl);}
+  const {error}=await client.from('design_posts').insert({title,description:$('description').value.trim(),file_urls:urls,website_url:safe,link_text:$('linkText').value.trim()||null,likes:0});
+  if(error)throw error;$('publishForm').reset();selected=[];$('previews').innerHTML='';$('fileInfo').textContent='Choose 1–15 images, or one PDF (maximum 25 MB per file).';msg('Published! Your design is now visible in the public gallery.','ok');refresh();
+ }catch(err){msg('Upload failed: '+(err.message||'Please check your setup.'),'error')}finally{$('publish').disabled=false}
+});
+if(client)refresh();
+</script>
+</body></html>
